@@ -1,0 +1,168 @@
+{
+  "world_cup_2026": {
+    "teams": [
+      { "id": 1,  "name": "USA" },
+      { "id": 2,  "name": "Mexiko" },
+      { "id": 3,  "name": "Kanada" },
+      { "id": 4,  "name": "Spanien" },
+      { "id": 5,  "name": "Argentinien" },
+      { "id": 6,  "name": "Frankreich" },
+      { "id": 7,  "name": "England" },
+      { "id": 8,  "name": "Brasilien" },
+      { "id": 9,  "name": "Portugal" },
+      { "id": 10, "name": "Niederlande" },
+      { "id": 11, "name": "Belgien" },
+      { "id": 12, "name": "Deutschland" },
+
+      { "id": 13, "name": "Kroatien" },
+      { "id": 14, "name": "Marokko" },
+      { "id": 15, "name": "Kolumbien" },
+      { "id": 16, "name": "Uruguay" },
+      { "id": 17, "name": "Schweiz" },
+      { "id": 18, "name": "Japan" },
+      { "id": 19, "name": "Senegal" },
+      { "id": 20, "name": "Iran" },
+      { "id": 21, "name": "Südkorea" },
+      { "id": 22, "name": "Ecuador" },
+      { "id": 23, "name": "Österreich" },
+      { "id": 24, "name": "Australien" },
+
+      { "id": 25, "name": "Norwegen" },
+      { "id": 26, "name": "Panama" },
+      { "id": 27, "name": "Ägypten" },
+      { "id": 28, "name": "Algerien" },
+      { "id": 29, "name": "Schottland" },
+      { "id": 30, "name": "Paraguay" },
+      { "id": 31, "name": "Tunesien" },
+      { "id": 32, "name": "Elfenbeinküste" },
+      { "id": 33, "name": "Usbekistan" },
+      { "id": 34, "name": "Katar" },
+      { "id": 35, "name": "Saudi-Arabien" },
+      { "id": 36, "name": "Südafrika" },
+
+      { "id": 37, "name": "Jordanien" },
+      { "id": 38, "name": "Kap Verde" },
+      { "id": 39, "name": "Ghana" },
+      { "id": 40, "name": "Curacao" },
+      { "id": 41, "name": "Haiti" },
+      { "id": 42, "name": "Neuseeland" },
+
+      { "id": 43, "name": "Bosnien und Herzegowina" },
+      { "id": 44, "name": "Schweden" },
+      { "id": 45, "name": "Türkei" },
+      { "id": 46, "name": "Tschechien" },
+      { "id": 47, "name": "DR Kongo" },
+      { "id": 48, "name": "Irak" }
+    ],
+    "groups": [
+      {
+        "group_name": "A",
+        "positions": {
+          "1": 2,
+          "2": 36,
+          "3": 21,
+          "4": 46
+        }
+      },
+      {
+        "group_name": "B",
+        "positions": {
+          "1": 3,
+          "2": 43,
+          "3": 34,
+          "4": 17
+        }
+      },
+      {
+        "group_name": "C",
+        "positions": {
+          "1": 9,
+          "2": 14,
+          "3": 41,
+          "4": 29
+        }
+      },
+      {
+        "group_name": "D",
+        "positions": {
+          "1": 1,
+          "2": 30,
+          "3": 24,
+          "4": 45
+        }
+      },
+      {
+        "group_name": "E",
+        "positions": {
+          "1": 12,
+          "2": 40,
+          "3": 32,
+          "4": 22
+        }
+      },
+      {
+        "group_name": "F",
+        "positions": {
+          "1": 10,
+          "2": 18,
+          "3": 44,
+          "4": 31
+        }
+      },
+      {
+        "group_name": "G",
+        "positions": {
+          "1": 11,
+          "2": 27,
+          "3": 20,
+          "4": 42
+        }
+      },
+      {
+        "group_name": "H",
+        "positions": {
+          "1": 4,
+          "2": 38,
+          "3": 35,
+          "4": 16
+        }
+      },
+      {
+        "group_name": "I",
+        "positions": {
+          "1": 6,
+          "2": 19,
+          "3": 48,
+          "4": 25
+        }
+      },
+      {
+        "group_name": "J",
+        "positions": {
+          "1": 5,
+          "2": 28,
+          "3": 23,
+          "4": 37
+        }
+      },
+      {
+        "group_name": "K",
+        "positions": {
+          "1": 9,
+          "2": 47,
+          "3": 33,
+          "4": 15
+        }
+      },
+      {
+        "group_name": "L",
+        "positions": {
+          "1": 7,
+          "2": 13,
+          "3": 35,
+          "4": 26
+        }
+      }
+    ]
+  }
+}
