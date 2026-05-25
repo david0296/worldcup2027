@@ -1,7 +1,7 @@
 <template>
     <div class="flex">
+        <CountryFlag :country='code' size='big' />
         <span>{{ name }}</span>
-        <CountryFlag :country='code' size='normal' />
     </div>
 </template>
 
