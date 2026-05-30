@@ -11,3 +11,79 @@ generator client {
 datasource db {
   provider = "sqlite"
 }
+
+model Team {
+  id                Int     @id @default(autoincrement())
+  name              String  @unique
+  iso               String  @unique
+  groupId           Int?
+  group             Group?  @relation(fields: [groupId], references: [id])
+  matchesAsHomeTeam Match[] @relation("HomeTeam")
+  matchesAsAwayTeam Match[] @relation("AwayTeam")
+  standing          GroupStanding?
+}
+
+model Group {
+  id    Int    @id @default(autoincrement())
+  name  String @unique
+  teams Team[]
+  groupStandings GroupStanding[]
+}
+
+model GroupStanding {
+  id           Int   @id @default(autoincrement())
+  groupId      Int
+  teamId       Int   @unique
+  played       Int   @default(0)
+  won          Int   @default(0)
+  drawn        Int   @default(0)
+  lost         Int   @default(0)
+  goalsFor     Int   @default(0)
+  goalsAgainst Int   @default(0)
+  goalDiff     Int   @default(0)
+  points       Int   @default(0)
+  rank         Int?
+
+  team  Team  @relation(fields: [teamId], references: [id])
+  group Group @relation(fields: [groupId], references: [id])
+
+  @@unique([groupId, teamId])
+}
+
+model Match {
+  id         Int      @id @default(autoincrement())
+  homeTeamId Int
+  awayTeamId Int
+  homeTeam   Team     @relation("HomeTeam", fields: [homeTeamId], references: [id])
+  awayTeam   Team     @relation("AwayTeam", fields: [awayTeamId], references: [id])
+  scoreHome  Int?
+  scoreAway  Int?
+  date       DateTime
+  location   Location @relation(fields: [locationId], references: [id])
+  locationId Int
+  round      Round
+}
+
+model Location {
+  id      Int     @id @default(autoincrement())
+  name    String
+  city    String
+  country HostNation
+  matches Match[]
+}
+
+enum HostNation {
+  USA
+  Canada
+  Mexico
+}
+
+enum Round {
+  GroupStage
+  RoundOf32
+  RoundOf16
+  QuarterFinals
+  SemiFinals
+  ThirdPlace
+  Final
+}
