@@ -41,6 +41,7 @@ async function main() {
                 create: {
                     teamId: position.teamId,
                     groupId: createdGroup.id,
+                    position: 1,
                 },
             });
         }
