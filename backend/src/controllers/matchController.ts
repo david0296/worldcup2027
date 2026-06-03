@@ -1,7 +1,6 @@
 import { prisma } from "../lib/prisma";
 
-
-export async function getAllMatches() {
+export async function getAllMatches(req: any, res: any) {
     const matches = await prisma.match.findMany({
         include: {
             homeTeam: true, 
@@ -9,5 +8,5 @@ export async function getAllMatches() {
             location: true,
         },
     });
-    return matches; 
+    res.json(matches);
 }
