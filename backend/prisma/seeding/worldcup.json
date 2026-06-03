@@ -1026,6 +1026,222 @@
         "locationId": 2,
         "round": "GroupStage",
         "groupId": 8
+      },
+      {
+        "id": 49,
+        "homeTeamId": 6,
+        "awayTeamId": 19,
+        "date": "2026-06-11T21:00:00Z",
+        "locationId": 1,
+        "round": "GroupStage",
+        "groupId": 9
+      },
+      {
+        "id": 50,
+        "homeTeamId": 48,
+        "awayTeamId": 25,
+        "date": "2026-06-12T21:00:00Z",
+        "locationId": 2,
+        "round": "GroupStage",
+        "groupId": 9
+      },
+      {
+        "id": 51,
+        "homeTeamId": 6,
+        "awayTeamId": 48,
+        "date": "2026-06-13T21:00:00Z",
+        "locationId": 3,
+        "round": "GroupStage",
+        "groupId": 9
+      },
+      {
+        "id": 52,
+        "homeTeamId": 19,
+        "awayTeamId": 25,
+        "date": "2026-06-14T21:00:00Z",
+        "locationId": 4,
+        "round": "GroupStage",
+        "groupId": 9
+      },
+      {
+        "id": 53,
+        "homeTeamId": 6,
+        "awayTeamId": 25,
+        "date": "2026-06-15T21:00:00Z",
+        "locationId": 5,
+        "round": "GroupStage",
+        "groupId": 9
+      },
+      {
+        "id": 54,
+        "homeTeamId": 19,
+        "awayTeamId": 48,
+        "date": "2026-06-16T21:00:00Z",
+        "locationId": 6,
+        "round": "GroupStage",
+        "groupId": 9
+      },
+      {
+        "id": 55,
+        "homeTeamId": 5,
+        "awayTeamId": 28,
+        "date": "2026-06-17T21:00:00Z",
+        "locationId": 7,
+        "round": "GroupStage",
+        "groupId": 10
+      },
+      {
+        "id": 56,
+        "homeTeamId": 23,
+        "awayTeamId": 37,
+        "date": "2026-06-18T21:00:00Z",
+        "locationId": 8,
+        "round": "GroupStage",
+        "groupId": 10
+      },
+      {
+        "id": 57,
+        "homeTeamId": 5,
+        "awayTeamId": 23,
+        "date": "2026-06-19T21:00:00Z",
+        "locationId": 9,
+        "round": "GroupStage",
+        "groupId": 10
+      },
+      {
+        "id": 58,
+        "homeTeamId": 28,
+        "awayTeamId": 37,
+        "date": "2026-06-20T21:00:00Z",
+        "locationId": 10,
+        "round": "GroupStage",
+        "groupId": 10
+      },
+      {
+        "id": 59,
+        "homeTeamId": 5,
+        "awayTeamId": 37,
+        "date": "2026-06-21T21:00:00Z",
+        "locationId": 11,
+        "round": "GroupStage",
+        "groupId": 10
+      },
+      {
+        "id": 60,
+        "homeTeamId": 28,
+        "awayTeamId": 23,
+        "date": "2026-06-22T21:00:00Z",
+        "locationId": 12,
+        "round": "GroupStage",
+        "groupId": 10
+      },
+      {
+        "id": 61,
+        "homeTeamId": 9,
+        "awayTeamId": 47,
+        "date": "2026-06-23T21:00:00Z",
+        "locationId": 13,
+        "round": "GroupStage",
+        "groupId": 11
+      },
+      {
+        "id": 62,
+        "homeTeamId": 33,
+        "awayTeamId": 15,
+        "date": "2026-06-24T21:00:00Z",
+        "locationId": 14,
+        "round": "GroupStage",
+        "groupId": 11
+      },
+      {
+        "id": 63,
+        "homeTeamId": 9,
+        "awayTeamId": 33,
+        "date": "2026-06-25T21:00:00Z",
+        "locationId": 15,
+        "round": "GroupStage",
+        "groupId": 11
+      },
+      {
+        "id": 64,
+        "homeTeamId": 47,
+        "awayTeamId": 15,
+        "date": "2026-06-26T21:00:00Z",
+        "locationId": 16,
+        "round": "GroupStage",
+        "groupId": 11
+      },
+      {
+        "id": 65,
+        "homeTeamId": 9,
+        "awayTeamId": 15,
+        "date": "2026-06-27T21:00:00Z",
+        "locationId": 1,
+        "round": "GroupStage",
+        "groupId": 11
+      },
+      {
+        "id": 66,
+        "homeTeamId": 47,
+        "awayTeamId": 33,
+        "date": "2026-06-28T21:00:00Z",
+        "locationId": 2,
+        "round": "GroupStage",
+        "groupId": 11
+      },
+      {
+        "id": 67,
+        "homeTeamId": 7,
+        "awayTeamId": 13,
+        "date": "2026-06-29T21:00:00Z",
+        "locationId": 3,
+        "round": "GroupStage",
+        "groupId": 12
+      },
+      {
+        "id": 68,
+        "homeTeamId": 39,
+        "awayTeamId": 26,
+        "date": "2026-06-30T21:00:00Z",
+        "locationId": 4,
+        "round": "GroupStage",
+        "groupId": 12
+      },
+      {
+        "id": 69,
+        "homeTeamId": 7,
+        "awayTeamId": 39,
+        "date": "2026-07-01T21:00:00Z",
+        "locationId": 5,
+        "round": "GroupStage",
+        "groupId": 12
+      },
+      {
+        "id": 70,
+        "homeTeamId": 13,
+        "awayTeamId": 26,
+        "date": "2026-07-02T21:00:00Z",
+        "locationId": 6,
+        "round": "GroupStage",
+        "groupId": 12
+      },
+      {
+        "id": 71,
+        "homeTeamId": 7,
+        "awayTeamId": 26,
+        "date": "2026-07-03T21:00:00Z",
+        "locationId": 7,
+        "round": "GroupStage",
+        "groupId": 12
+      },
+      {
+        "id": 72,
+        "homeTeamId": 13,
+        "awayTeamId": 39,
+        "date": "2026-07-04T21:00:00Z",
+        "locationId": 8,
+        "round": "GroupStage",
+        "groupId": 12
       }
     ]
   }
