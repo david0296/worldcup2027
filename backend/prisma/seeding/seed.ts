@@ -1,16 +1,16 @@
 import "dotenv/config";
-import { PrismaClient } from "../../generated/prisma/client";
+import { PrismaClient, Round } from "../../generated/prisma/client";
 import { PrismaBetterSqlite3 } from "@prisma/adapter-better-sqlite3";
 import * as data from "./worldcup.json";
 
 const adapter = new PrismaBetterSqlite3({ url: process.env.DATABASE_URL ?? ':memory:' });
 const prisma = new PrismaClient({ adapter });
 
-const { teams, groups } = data.world_cup_2026;
+const { teams, groups, locations, matches } = data.world_cup_2026;
 async function main() {
 
     for (const team of teams) {
-        const createdTeam = await prisma.team.upsert({
+        await prisma.team.upsert({
             where: { name: team.name },
             update: {},
             create: {
@@ -28,12 +28,14 @@ async function main() {
                 name: group.group_name,
             },
         });
+
         for (const position of group.positions) {
-            const team = await prisma.team.update({
+            await prisma.team.update({
                 where: { id: position.teamId },
-                data: {groupId: createdGroup.id},
+                data: { groupId: createdGroup.id },
             });
-            const groupStanding = await prisma.groupStanding.upsert({
+
+            await prisma.groupStanding.upsert({
                 where: { teamId: position.teamId },
                 update: {},
                 create: {
