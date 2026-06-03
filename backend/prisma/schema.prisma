@@ -28,6 +28,7 @@ model Group {
   name  String @unique
   teams Team[]
   groupStandings GroupStanding[]
+  matches Match[]
 }
 
 model GroupStanding {
@@ -62,6 +63,8 @@ model Match {
   location   Location @relation(fields: [locationId], references: [id])
   locationId Int
   round      Round
+  groupId    Int?
+  group      Group?   @relation(fields: [groupId], references: [id])
 }
 
 model Location {

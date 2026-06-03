@@ -64,6 +64,13 @@ async function main() {
     }
 
     for (const match of matches) {
+        const homeTeam = await prisma.team.findUnique({ where: { id: match.homeTeamId } });
+        const awayTeam = await prisma.team.findUnique({ where: { id: match.awayTeamId } });
+        const matchGroupId =
+            match.round === 'GroupStage' && homeTeam?.groupId && homeTeam.groupId === awayTeam?.groupId
+                ? homeTeam.groupId
+                : null;
+
         await prisma.match.upsert({
             where: { id: match.id },
             update: {
@@ -72,6 +79,7 @@ async function main() {
                 date: new Date(match.date),
                 locationId: match.locationId,
                 round: match.round as Round,
+                groupId: matchGroupId,
             },
             create: {
                 id: match.id,
@@ -80,6 +88,7 @@ async function main() {
                 date: new Date(match.date),
                 locationId: match.locationId,
                 round: match.round as Round,
+                groupId: matchGroupId,
             },
         });
     }
