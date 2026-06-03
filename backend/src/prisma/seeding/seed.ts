@@ -1,5 +1,5 @@
 import "dotenv/config";
-import { PrismaClient, Round } from "../../generated/prisma/client";
+import { PrismaClient, Round } from "../generated/client";
 import { PrismaBetterSqlite3 } from "@prisma/adapter-better-sqlite3";
 import * as data from "./worldcup.json";
 
