@@ -43,8 +43,44 @@ async function main() {
             });
         }
     }
-       
 
+    for (const location of locations) {
+        await prisma.location.upsert({
+            where: { id: location.id },
+            update: {
+                name: location.name,
+                city: location.city,
+                country: location.country as any,
+            },
+            create: {
+                id: location.id,
+                name: location.name,
+                city: location.city,
+                country: location.country as any,
+            },
+        });
+    }
+
+    for (const match of matches) {
+        await prisma.match.upsert({
+            where: { id: match.id },
+            update: {
+                homeTeamId: match.homeTeamId,
+                awayTeamId: match.awayTeamId,
+                date: new Date(match.date),
+                locationId: match.locationId,
+                round: match.round as Round,
+            },
+            create: {
+                id: match.id,
+                homeTeamId: match.homeTeamId,
+                awayTeamId: match.awayTeamId,
+                date: new Date(match.date),
+                locationId: match.locationId,
+                round: match.round as Round,
+            },
+        });
+    }
 }
 main()
     .then(async () => {
