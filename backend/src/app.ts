@@ -4,6 +4,7 @@ import matchRoutes from './routes/matchRoutes';
 import { errorHandler } from './middlewares/errorHandler';
 
 import cors from "cors";
+import groupRoutes from './routes/groupRoutes';
 
 const app = express();
 
@@ -18,6 +19,7 @@ app.use(cors({
 // Routes
 app.use('/api/teams', itemRoutes);
 app.use('/api/matches', matchRoutes);
+app.use('/api/groups', groupRoutes);
 
 // Global error handler (should be after routes)
 app.use(errorHandler);
