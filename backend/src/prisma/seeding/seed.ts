@@ -11,9 +11,10 @@ async function main() {
 
     for (const team of teams) {
         await prisma.team.upsert({
-            where: { name: team.name },
+            where: { id: team.id },
             update: {},
             create: {
+                id: team.id,
                 name: team.name,
                 iso: team.iso,
             },
