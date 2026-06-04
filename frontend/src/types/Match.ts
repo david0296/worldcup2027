@@ -1,3 +1,4 @@
+import type { Group } from "./Group";
 import type { Team } from "./Team";
 
 export interface Match {
@@ -9,6 +10,7 @@ export interface Match {
   date: string; // ISO format
   round: Round;
   location: Location;
+  group?: Group;
 }
 
 export enum Round {

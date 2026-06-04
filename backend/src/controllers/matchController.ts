@@ -6,6 +6,7 @@ export async function getAllMatches(req: any, res: any) {
             homeTeam: true, 
             awayTeam: true,
             location: true,
+            group: true,
         },
     });
     res.json(matches);
