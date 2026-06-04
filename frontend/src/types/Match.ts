@@ -8,6 +8,7 @@ export interface Match {
   awayTeamScore: number | null;
   date: string; // ISO format
   round: Round;
+  location: Location;
 }
 
 export enum Round {
