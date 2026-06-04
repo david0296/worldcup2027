@@ -1,0 +1,9 @@
+import type { Match } from "./Match";
+import type { Team } from "./Team";
+
+export interface Group {
+  id: number;
+  name: string;
+  teams?: Team[];
+  matches?: Match[];
+}
