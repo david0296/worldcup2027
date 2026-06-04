@@ -8,6 +8,11 @@ const router = createRouter({
       name: 'Overview',
       component: () => import('../views/Overview.vue'),
     },
+    {
+      path: '/matches',
+      name: 'Matches',
+      component: () => import('../views/Matches.vue'),
+    },
   ],
 })
 
