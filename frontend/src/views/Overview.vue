@@ -6,14 +6,14 @@
             </span>
         </div>
         <div class="grid grid-cols-3 gap-10 px-5">
-            <Card class="bg-white" v-for="group in data.world_cup_2026.groups" :key="group.group_name">
+            <Card class="bg-white" v-for="group in groups" :key="group.name">
                 <template #title>
-                    <span class="text-5xl font-bold">Gruppe {{ group.group_name }}</span>
+                    <span class="text-5xl font-bold">Gruppe {{ group.name }}</span>
                 </template>
                 <template #content>
-                    <div class="flex ml-5 my-3" v-for="position in group.positions">
-                        <Country :name="getCountry(position.teamId)?.name || ''"
-                            :code="getCountry(position.teamId)?.iso || ''" />
+                    <div class="flex ml-5 my-3" v-for="team in group.teams" :key="team.id">
+                        <Country :name="team.name || ''"
+                            :code="team.iso || ''" />
                     </div>
                 </template>
             </Card>
@@ -22,18 +22,21 @@
 </template>
 
 <script setup lang="ts">
-import * as data from "@/assets/worldcup.json";
-import Country from "@/components/Country.vue";
-import { onMounted } from "vue";
+import { onMounted, ref } from "vue";
 import Card from 'primevue/card';
+import type { Group } from "@/types/Group";
+import api from "@/api/config";
+import Country from "@/components/Country.vue";
+
+const groups = ref<Group[]>([]);
 
 onMounted(() => {
-    console.log(data.world_cup_2026.teams);
+    api.get('/groups').then(response => {
+        groups.value = response.data;
+    }).catch(error => {
+        console.error('Error fetching groups:', error);
+    });
 });
-
-function getCountry(id: number) {
-    return data.world_cup_2026.teams.find((team) => team.id === id);
-}
 
 </script>
 
