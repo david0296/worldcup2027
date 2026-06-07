@@ -17,8 +17,8 @@
                                 <div class="text-2xl font-bold mb-2">Gruppe {{ match.group?.name }}</div>
                                 <div class="flex justify-between items-center">
                                     <div class="font-medium">
-                                        <Country class="mb-2" :name="match.homeTeam.name" :code="match.homeTeam.iso" />
-                                        <Country class="mb-2" :name="match.awayTeam.name" :code="match.awayTeam.iso" />
+                                        <Country class="mb-2" :name="match.homeTeam.name" :code="match.homeTeam.iso" rounded />
+                                        <Country class="mb-2" :name="match.awayTeam.name" :code="match.awayTeam.iso" rounded />
                                     </div>
                                     <div class="text-xl text-gray-600">{{ formatTime(match.date) }}</div>
                                 </div>
