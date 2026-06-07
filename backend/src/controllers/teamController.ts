@@ -18,6 +18,25 @@ export const getTeamById = async (req: Request, res: Response, next: NextFunctio
       where: {
         id: parseInt(req.params.id as string, 10),
       },
+      include: {
+        matchesAsHomeTeam: {
+          include: {
+            homeTeam: true,
+            awayTeam: true,
+            location: true,
+            group: true,
+          },
+        },
+        matchesAsAwayTeam: {
+          include: {
+            homeTeam: true,
+            awayTeam: true,
+            location: true,
+            group: true,
+          },
+        },
+        group: true,
+      },
     });
     console.log(team);
     if (!team) {
