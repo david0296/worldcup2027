@@ -11,21 +11,20 @@
                     <span :class="menuItemClasses">
                         {{ item.label }}
                     </span>
-
                     <div v-if="item.submenu || item.label === 'Mannschaften'" v-show="activeIndex === index"
                         class="absolute left-0 top-full z-10 min-w-max">
                         <div class="bg-white text-black rounded shadow-lg">
                             <div v-if="item.label === 'Mannschaften'" class="grid grid-cols-3 gap-2 p-4">
                                 <div v-for="team in teams" :key="team.label"
                                     class="flex hover:bg-gray-100 cursor-pointer whitespace-nowrap items-center gap-3"
-                                    @click="handleSubmenuClick(team.route)">
+                                    @click.stop="handleSubmenuClick(team.route)">
                                     <CountryFlag :country="team.iso" class="!mb-0" />
                                     <span class="text-lg">{{ team.label }}</span>
                                 </div>
                             </div>
                             <div v-else v-for="sub in item.submenu" :key="sub.label"
                                 class="px-4 py-2 hover:bg-gray-100 cursor-pointer whitespace-nowrap"
-                                @click="handleSubmenuClick(sub.route)">
+                                @click.stop="handleSubmenuClick(sub.route)">
                                 {{ sub.label }}
                             </div>
                         </div>
