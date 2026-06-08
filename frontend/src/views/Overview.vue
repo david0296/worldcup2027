@@ -12,7 +12,7 @@
                 </template>
                 <template #content>
                     <div class="flex ml-5 my-3" v-for="team in group.teams" :key="team.id">
-                        <Country :name="team.name || ''"
+                        <Team :name="team.name || ''"
                             :code="team.iso || ''" />
                     </div>
                 </template>
@@ -26,7 +26,7 @@ import { onMounted, ref } from "vue";
 import Card from 'primevue/card';
 import type { Group } from "@/types/Group";
 import api from "@/api/config";
-import Country from "@/components/Country.vue";
+import Team from "@/components/TeamItem.vue";
 
 const groups = ref<Group[]>([]);
 

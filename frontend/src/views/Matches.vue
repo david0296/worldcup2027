@@ -17,8 +17,8 @@
                                 <div class="text-2xl font-bold mb-2">Gruppe {{ match.group?.name }}</div>
                                 <div class="flex justify-between items-center">
                                     <div class="font-medium">
-                                        <Country class="mb-2" :name="match.homeTeam.name" :code="match.homeTeam.iso" rounded />
-                                        <Country class="mb-2" :name="match.awayTeam.name" :code="match.awayTeam.iso" rounded />
+                                        <Team class="mb-2" :name="match.homeTeam.name" :code="match.homeTeam.iso" rounded />
+                                        <Team class="mb-2" :name="match.awayTeam.name" :code="match.awayTeam.iso" rounded />
                                     </div>
                                     <div class="text-xl text-gray-600">{{ formatTime(match.date) }}</div>
                                 </div>
@@ -37,7 +37,7 @@ import { onMounted, ref } from "vue";
 import Card from 'primevue/card';
 import { get } from "@/api/config";
 import type { Match } from "@/types/Match";
-import Country from "@/components/Country.vue";
+import Team from "@/components/TeamItem.vue";
 
 const groupedMatches = ref<Array<{ date: string; matches: Match[] }>>([]);
 
