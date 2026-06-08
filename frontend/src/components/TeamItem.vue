@@ -20,7 +20,7 @@ const props = withDefaults(defineProps<{
     backwards?: boolean;
 }>(), {
     rounded: false,
-    size: 'big',
+    size: 'normal',
     backwards: false,
 });
 
