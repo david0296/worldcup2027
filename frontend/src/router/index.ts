@@ -18,6 +18,12 @@ const router = createRouter({
       name: 'Playground',
       component: () => import('../views/Playground.vue'),
     },
+    {
+      path: '/teams/:id',
+      name: 'TeamsDetail',
+      component: () => import('../views/TeamsDetail.vue'),
+      props: true,
+    },
   ],
 })
 
