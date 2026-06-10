@@ -36,7 +36,7 @@ export const getGroupStandingById = async (req: Request, res: Response, next: Ne
 // Reads all GroupStandings for a specific group
 export const getGroupStandingByGroup = async (req: Request, res: Response, next: NextFunction) => {
   try {
-    const team = await prisma.groupStanding.findFirst({
+    const standings = await prisma.groupStanding.findMany({
       where: {
         groupId: parseInt(req.params.groupId as string, 10),
       },
@@ -44,11 +44,11 @@ export const getGroupStandingByGroup = async (req: Request, res: Response, next:
         team: true,
       },
     });
-    if (!team) {
-      res.status(404).json({ message: 'Team not found' });
+    if (!standings || standings.length === 0) {
+      res.status(404).json({ message: 'No GroupStandings found for the specified group' });
       return;
     }
-    res.json(team);
+    res.json(standings);
   } catch (error) {
     next(error);
   }
