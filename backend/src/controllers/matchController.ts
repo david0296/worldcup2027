@@ -55,7 +55,7 @@ export async function updateMatchById(req: any, res: any) {
             await prisma.groupStanding.update({
                 where: { teamId: match.awayTeamId },
                 data: {
-                    points: scoreHome > scoreAway
+                    points: scoreAway > scoreHome
                         ? (awayTeamStanding?.points || 0) + 3
                         : scoreHome === scoreAway
                             ? (awayTeamStanding?.points || 0) + 1
