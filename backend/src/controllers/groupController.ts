@@ -15,7 +15,14 @@ export async function getGroupById(req: any, res: any) {
             id: parseInt(req.params.id as string, 10)
         },
         include: {
-            teams: true
+            teams: true,
+            matches: {
+                include: {
+                    homeTeam: true,
+                    awayTeam: true,
+                    location: true,
+                }
+            }
         }
     });
     res.json(group);
