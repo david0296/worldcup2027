@@ -46,7 +46,11 @@ export async function updateMatchById(req: any, res: any) {
                             ? (homeTeamStanding?.points || 0) + 1
                             : (homeTeamStanding?.points || 0),
                     goalsFor: scoreHome + (homeTeamStanding?.goalsFor || 0),
-                    goalsAgainst: scoreAway + (homeTeamStanding?.goalsAgainst || 0)
+                    goalsAgainst: scoreAway + (homeTeamStanding?.goalsAgainst || 0),
+                    won: scoreHome > scoreAway ? homeTeamStanding?.won || 0 + 1 : homeTeamStanding?.won,
+                    drawn: scoreHome === scoreAway ? homeTeamStanding?.drawn || 0 + 1 : homeTeamStanding?.drawn,
+                    lost: scoreHome < scoreAway ? homeTeamStanding?.lost || 0 + 1 : homeTeamStanding?.lost,
+                    played: homeTeamStanding?.played || 0 + 1
                 },
             });
             const awayTeamStanding = await prisma.groupStanding.findUnique({
@@ -61,7 +65,11 @@ export async function updateMatchById(req: any, res: any) {
                             ? (awayTeamStanding?.points || 0) + 1
                             : (awayTeamStanding?.points || 0),
                     goalsFor: scoreAway + (awayTeamStanding?.goalsFor || 0),
-                    goalsAgainst: scoreHome + (awayTeamStanding?.goalsAgainst || 0)
+                    goalsAgainst: scoreHome + (awayTeamStanding?.goalsAgainst || 0),
+                    won: scoreHome < scoreAway ? awayTeamStanding?.won || 0 + 1 : awayTeamStanding?.won,
+                    drawn: scoreHome === scoreAway ? awayTeamStanding?.drawn || 0 + 1 : awayTeamStanding?.drawn,
+                    lost: scoreHome > scoreAway ? awayTeamStanding?.lost || 0 + 1 : awayTeamStanding?.lost,
+                    played: awayTeamStanding?.played || 0 + 1
                 },
             });
         }
