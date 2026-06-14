@@ -3,11 +3,74 @@ import { prisma } from "../lib/prisma";
 export async function getAllMatches(req: any, res: any) {
     const matches = await prisma.match.findMany({
         include: {
-            homeTeam: true, 
+            homeTeam: true,
             awayTeam: true,
             location: true,
             group: true,
         },
     });
     res.json(matches);
+}
+
+export async function updateMatchById(req: any, res: any) {
+    const id = parseInt(req.params.id);
+    const scoreHome = Number(req.body.scoreHome);
+    const scoreAway = Number(req.body.scoreAway);
+    if (Number.isNaN(scoreHome) || Number.isNaN(scoreAway)) {
+        return res.status(400).json({ error: 'Invalid scores: must be numbers' });
+    }
+    
+    try {
+        const updatedMatch = await prisma.match.update({
+            where: { id },
+            data: {
+                scoreHome,
+                scoreAway,
+            }
+        });
+
+        const match = await prisma.match.findUnique({
+            where: { id },
+        });
+
+        if (match?.round === "GroupStage") {
+            const homeTeamStanding = await prisma.groupStanding.findUnique({
+                where: { teamId: match.homeTeamId },
+            });
+            await prisma.groupStanding.update({
+                where: { teamId: match.homeTeamId },
+                data: {
+                    points: scoreHome > scoreAway
+                        ? (homeTeamStanding?.points || 0) + 3
+                        : scoreHome === scoreAway
+                            ? (homeTeamStanding?.points || 0) + 1
+                            : (homeTeamStanding?.points || 0),
+                    goalsFor: scoreHome + (homeTeamStanding?.goalsFor || 0),
+                    goalsAgainst: scoreAway + (homeTeamStanding?.goalsAgainst || 0)
+                },
+            });
+            const awayTeamStanding = await prisma.groupStanding.findUnique({
+                where: { teamId: match.awayTeamId },
+            });
+            await prisma.groupStanding.update({
+                where: { teamId: match.awayTeamId },
+                data: {
+                    points: scoreHome > scoreAway
+                        ? (awayTeamStanding?.points || 0) + 3
+                        : scoreHome === scoreAway
+                            ? (awayTeamStanding?.points || 0) + 1
+                            : (awayTeamStanding?.points || 0),
+                    goalsFor: scoreAway + (awayTeamStanding?.goalsFor || 0),
+                    goalsAgainst: scoreHome + (awayTeamStanding?.goalsAgainst || 0)
+                },
+            });
+        }
+
+        res.json(updatedMatch);
+        return;
+    } catch (error) {
+        console.log(error);
+        res.status(500).json({ error: 'Failed to update match or standings' });
+        return;
+    }
 }

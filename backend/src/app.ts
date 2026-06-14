@@ -9,13 +9,18 @@ import cors from "cors";
 
 const app = express();
 
-app.use(express.json());
-
+// Enable CORS before body parsing so preflight requests are handled correctly
 app.use(cors({
   origin: "http://localhost:5173",
   methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
   credentials: true
 }));
+
+// Parse JSON bodies (limit increased for larger payloads)
+app.use(express.json({ limit: '10mb' }));
+
+// Parse URL-encoded bodies (forms)
+app.use(express.urlencoded({ extended: true }));
 
 // Routes
 app.use('/api/teams', itemRoutes);
