@@ -24,6 +24,12 @@ const router = createRouter({
       component: () => import('../views/TeamsDetail.vue'),
       props: true,
     },
+    {
+      path: '/groups/:id',
+      name: 'GroupDetail',
+      component: () => import('../views/GroupDetail.vue'),
+      props: true,
+    },
   ],
 })
 
