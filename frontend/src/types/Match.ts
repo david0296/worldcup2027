@@ -5,8 +5,8 @@ export interface Match {
   id: number;
   homeTeam: Team;
   awayTeam: Team;
-  homeTeamScore: number | null;
-  awayTeamScore: number | null;
+  scoreHome: number | null;
+  scoreAway: number | null;
   date: string; // ISO format
   round: Round;
   location: Location;
