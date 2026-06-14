@@ -2,9 +2,9 @@
     <div class="flex">
         <TeamItem :name="props.teamA.name" :code="props.teamA.iso" :size="size" rounded />
         <div :class="resultClasses" :style="size === 'normal' ? 'margin-bottom: 2px;' : ''">
-            <span>{{ props.scoreA || '' }}</span>
+            <span>{{ props.scoreA === undefined ? '-' : props.scoreA }}</span>
             <span class="mx-4">:</span>
-            <span>{{ props.scoreB || '' }}</span>
+            <span>{{ props.scoreB === undefined ? '-' : props.scoreB }}</span>
         </div>
         <TeamItem :name="props.teamB.name" :code="props.teamB.iso" :size="size" rounded backwards />
     </div>
@@ -17,9 +17,9 @@ import { computed } from 'vue';
 
 const props = withDefaults(defineProps<{
     teamA: Team;
-    scoreA?: number;
+    scoreA?: string;
     teamB: Team;
-    scoreB?: number;
+    scoreB?: string;
     size?: 'normal' | 'big';
 }>(), {
     size: 'normal',

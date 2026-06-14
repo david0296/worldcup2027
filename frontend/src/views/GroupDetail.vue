@@ -3,9 +3,10 @@
         <span class="text-4xl font-bold">Gruppe {{ group?.name }}</span>
         <div class="mt-5" v-for="match in group?.matches" :key="match.id">
             <span class="text-xl font-semibold">{{ formatDisplayDate(match.date) }}</span>
-             - {{ match.location?.city ?? '' }} ({{ match.location?.name ?? ''
+            - {{ match.location?.city ?? '' }} ({{ match.location?.name ?? ''
             }})
-            <Match :teamA="match.homeTeam" :teamB="match.awayTeam" :scoreA="match.scoreHome || 0" :scoreB="match.scoreAway || 0" size="normal" />
+            <Match :teamA="match.homeTeam" :teamB="match.awayTeam" :scoreA="match.scoreHome?.toString()"
+                :scoreB="match.scoreAway?.toString()" size="normal" /> 
         </div>
         <GroupTable :groupId="groupId" />
     </div>
