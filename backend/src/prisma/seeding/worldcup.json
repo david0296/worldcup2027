@@ -4,242 +4,290 @@
       {
         "id": 1,
         "name": "USA",
-        "iso": "US"
+        "iso": "US",
+        "isoLong": "USA"
       },
       {
         "id": 2,
         "name": "Mexiko",
-        "iso": "MX"
+        "iso": "MX",
+        "isoLong": "MEX"
       },
       {
         "id": 3,
         "name": "Kanada",
-        "iso": "CA"
+        "iso": "CA",
+        "isoLong": "CAN"
       },
       {
         "id": 4,
         "name": "Spanien",
-        "iso": "ES"
+        "iso": "ES",
+        "isoLong": "ESP"
       },
       {
         "id": 5,
         "name": "Argentinien",
-        "iso": "AR"
+        "iso": "AR",
+        "isoLong": "ARG"
       },
       {
         "id": 6,
         "name": "Frankreich",
-        "iso": "FR"
+        "iso": "FR",
+        "isoLong": "FRA"
       },
       {
         "id": 7,
         "name": "England",
-        "iso": "gb-eng"
+        "iso": "gb-eng",
+        "isoLong": "ENG"
       },
       {
         "id": 8,
         "name": "Brasilien",
-        "iso": "BR"
+        "iso": "BR",
+        "isoLong": "BRA"
       },
       {
         "id": 9,
         "name": "Portugal",
-        "iso": "PT"
+        "iso": "PT",
+        "isoLong": "POR"
       },
       {
         "id": 10,
         "name": "Niederlande",
-        "iso": "NL"
+        "iso": "NL",
+        "isoLong": "NED"
       },
       {
         "id": 11,
         "name": "Belgien",
-        "iso": "BE"
+        "iso": "BE",
+        "isoLong": "BEL"
       },
       {
         "id": 12,
         "name": "Deutschland",
-        "iso": "DE"
+        "iso": "DE",
+        "isoLong": "GER"
       },
       {
         "id": 13,
         "name": "Kroatien",
-        "iso": "HR"
+        "iso": "HR",
+        "isoLong": "CRO"
       },
       {
         "id": 14,
         "name": "Marokko",
-        "iso": "MA"
+        "iso": "MA",
+        "isoLong": "MAR"
       },
       {
         "id": 15,
         "name": "Kolumbien",
-        "iso": "CO"
+        "iso": "CO",
+        "isoLong": "COL"
       },
       {
         "id": 16,
         "name": "Uruguay",
-        "iso": "UY"
+        "iso": "UY",
+        "isoLong": "URU"
       },
       {
         "id": 17,
         "name": "Schweiz",
-        "iso": "CH"
+        "iso": "CH",
+        "isoLong": "SUI"
       },
       {
         "id": 18,
         "name": "Japan",
-        "iso": "JP"
+        "iso": "JP",
+        "isoLong": "JPN"
       },
       {
         "id": 19,
         "name": "Senegal",
-        "iso": "SN"
+        "iso": "SN",
+        "isoLong": "SEN"
       },
       {
         "id": 20,
         "name": "Iran",
-        "iso": "IR"
+        "iso": "IR",
+        "isoLong": "IRN"
       },
       {
         "id": 21,
         "name": "Südkorea",
-        "iso": "KR"
+        "iso": "KR",
+        "isoLong": "KOR"
       },
       {
         "id": 22,
         "name": "Ecuador",
-        "iso": "EC"
+        "iso": "EC",
+        "isoLong": "ECU"
       },
       {
         "id": 23,
         "name": "Österreich",
-        "iso": "AT"
+        "iso": "AT",
+        "isoLong": "AUT"
       },
       {
         "id": 24,
         "name": "Australien",
-        "iso": "AU"
+        "iso": "AU",
+        "isoLong": "AUS"
       },
       {
         "id": 25,
         "name": "Norwegen",
-        "iso": "NO"
+        "iso": "NO",
+        "isoLong": "NOR"
       },
       {
         "id": 26,
         "name": "Panama",
-        "iso": "PA"
+        "iso": "PA",
+        "isoLong": "PAN"
       },
       {
         "id": 27,
         "name": "Ägypten",
-        "iso": "EG"
+        "iso": "EG",
+        "isoLong": "EGY"
       },
       {
         "id": 28,
         "name": "Algerien",
-        "iso": "DZ"
+        "iso": "DZ",
+        "isoLong": "ALG"
       },
       {
         "id": 29,
         "name": "Schottland",
-        "iso": "gb-sct"
+        "iso": "gb-sct",
+        "isoLong": "SCO"
       },
       {
         "id": 30,
         "name": "Paraguay",
-        "iso": "PY"
+        "iso": "PY",
+        "isoLong": "PAR"
       },
       {
         "id": 31,
         "name": "Tunesien",
-        "iso": "TN"
+        "iso": "TN",
+        "isoLong": "TUN"
       },
       {
         "id": 32,
         "name": "Elfenbeinküste",
-        "iso": "CI"
+        "iso": "CI",
+        "isoLong": "CIV"
       },
       {
         "id": 33,
         "name": "Usbekistan",
-        "iso": "UZ"
+        "iso": "UZ",
+        "isoLong": "UZB"
       },
       {
         "id": 34,
         "name": "Katar",
-        "iso": "QA"
+        "iso": "QA",
+        "isoLong": "QAT"
       },
       {
         "id": 35,
         "name": "Saudi-Arabien",
-        "iso": "SA"
+        "iso": "SA",
+        "isoLong": "KSA"
       },
       {
         "id": 36,
         "name": "Südafrika",
-        "iso": "ZA"
+        "iso": "ZA",
+        "isoLong": "RSA"
       },
       {
         "id": 37,
         "name": "Jordanien",
-        "iso": "JO"
+        "iso": "JO",
+        "isoLong": "JOR"
       },
       {
         "id": 38,
         "name": "Kap Verde",
-        "iso": "CV"
+        "iso": "CV",
+        "isoLong": "CPV"
       },
       {
         "id": 39,
         "name": "Ghana",
-        "iso": "GH"
+        "iso": "GH",
+        "isoLong": "GHA"
       },
       {
         "id": 40,
         "name": "Curacao",
-        "iso": "CW"
+        "iso": "CW",
+        "isoLong": "CUW"
       },
       {
         "id": 41,
         "name": "Haiti",
-        "iso": "HT"
+        "iso": "HT",
+        "isoLong": "HTI"
       },
       {
         "id": 42,
         "name": "Neuseeland",
-        "iso": "NZ"
+        "iso": "NZ",
+        "isoLong": "NZL"
       },
       {
         "id": 43,
         "name": "Bosnien und Herzegowina",
-        "iso": "BA"
+        "iso": "BA",
+        "isoLong": "BIH"
       },
       {
         "id": 44,
         "name": "Schweden",
-        "iso": "SE"
+        "iso": "SE",
+        "isoLong": "SWE"
       },
       {
         "id": 45,
         "name": "Türkei",
-        "iso": "TR"
+        "iso": "TR",
+        "isoLong": "TUR"
       },
       {
         "id": 46,
         "name": "Tschechien",
-        "iso": "CZ"
+        "iso": "CZ",
+        "isoLong": "CZE"
       },
       {
         "id": 47,
         "name": "DR Kongo",
-        "iso": "CD"
+        "iso": "CD",
+        "isoLong": "COD"
       },
       {
         "id": 48,
         "name": "Irak",
-        "iso": "IQ"
+        "iso": "IQ",
+        "isoLong": "IRQ"
       }
     ],
     "groups": [

@@ -17,6 +17,7 @@ async function main() {
                 id: team.id,
                 name: team.name,
                 iso: team.iso,
+                isoLong: team.isoLong
             },
         });
     }
