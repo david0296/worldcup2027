@@ -8,8 +8,9 @@
                     <span class="text-xl font-semibold">{{ formatDisplayDate(match.date) }}</span>
                     - Gruppe {{ match.group?.name }} - {{ match.location?.city ?? '' }} ({{ match.location?.name ?? ''
                     }})
-                    <Match :teamA="match.homeTeam" :teamB="match.awayTeam" :scoreA="match.scoreHome?.toString()"
-                        :scoreB="match.scoreAway?.toString()" size="normal" />
+                    <Match :id="match.id" :teamA="match.homeTeam" :teamB="match.awayTeam"
+                        :scoreA="match.scoreHome?.toString()" :scoreB="match.scoreAway?.toString()" size="normal"
+                        @matchUpdated = "fetchTeam" />
                 </div>
             </div>
         </div>

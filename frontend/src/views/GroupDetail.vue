@@ -5,10 +5,10 @@
             <span class="text-xl font-semibold">{{ formatDisplayDate(match.date) }}</span>
             - {{ match.location?.city ?? '' }} ({{ match.location?.name ?? ''
             }})
-            <Match :teamA="match.homeTeam" :teamB="match.awayTeam" :scoreA="match.scoreHome?.toString()"
-                :scoreB="match.scoreAway?.toString()" size="normal" /> 
+            <Match :id="match.id" :teamA="match.homeTeam" :teamB="match.awayTeam" :scoreA="match.scoreHome?.toString()"
+                :scoreB="match.scoreAway?.toString()" size="normal" @matchUpdated="handleMatchUpdated" /> 
         </div>
-        <GroupTable :groupId="groupId" />
+        <GroupTable ref="groupTable" :groupId="groupId" />
     </div>
 </template>
 
@@ -19,6 +19,7 @@ import { useRoute } from 'vue-router';
 import Match from '@/components/MatchItem.vue';
 import type { Group } from '@/types/Group';
 import GroupTable from '@/components/GroupTable.vue';
+import { useTemplateRef } from 'vue';
 
 const route = useRoute();
 const group = ref<Group | null>(null);
@@ -39,6 +40,15 @@ function fetchGroup() {
     }).catch(error => {
         console.error('Error fetching group:', error);
     });
+}
+
+const groupTable = useTemplateRef<{
+    fetchStandings: () => void;
+}>('groupTable');
+
+function handleMatchUpdated() {
+    fetchGroup();
+    groupTable.value?.fetchStandings();
 }
 
 watch(

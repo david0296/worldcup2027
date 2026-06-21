@@ -62,6 +62,10 @@ watch(
     }
 );
 
+defineExpose({
+    fetchStandings
+});
+
 </script>
 
 <style scoped>

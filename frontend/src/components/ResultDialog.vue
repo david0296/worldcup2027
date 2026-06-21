@@ -58,22 +58,22 @@ const initialValues = computed(() => ({
 }))
 
 const resolver = (event: any) => {
-  const values = event.values ?? {}
+    const values = event.values ?? {}
 
-  const errors: Record<string, { message: string }[]> = {}
+    const errors: Record<string, { message: string }[]> = {}
 
-  if ((values.scoreA === null || values.scoreA === undefined) && values.scoreB) {
-    errors.scoreA = [{ message: 'Score A fehlt.' }]
-  }
+    if ((values.scoreA === null || values.scoreA === undefined) && values.scoreB) {
+        errors.scoreA = [{ message: 'Score A fehlt.' }]
+    }
 
-  if ((values.scoreB === null || values.scoreB === undefined) && values.scoreA) {
-    errors.scoreB = [{ message: 'Score B fehlt.' }]
-  }
+    if ((values.scoreB === null || values.scoreB === undefined) && values.scoreA) {
+        errors.scoreB = [{ message: 'Score B fehlt.' }]
+    }
 
-  return {
-    values,
-    errors
-  }
+    return {
+        values,
+        errors
+    }
 }
 
 const resultClasses = computed(() => {
