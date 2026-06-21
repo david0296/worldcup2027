@@ -13,105 +13,73 @@ export async function getAllMatches(req: any, res: any) {
 }
 
 export async function updateMatchById(req: any, res: any) {
-    const id = parseInt(req.params.id);
+    const id = Number(req.params.id);
+
+    if (!Number.isInteger(id)) {
+        return res.status(400).json({ error: "Invalid match id" });
+    }
     const scoreHome = Number(req.body.scoreHome);
     const scoreAway = Number(req.body.scoreAway);
-    if (Number.isNaN(scoreHome) || Number.isNaN(scoreAway)) {
-        return res.status(400).json({ error: 'Invalid scores: must be numbers' });
+    if (
+        !Number.isInteger(scoreHome) ||
+        !Number.isInteger(scoreAway) ||
+        scoreHome < 0 ||
+        scoreAway < 0
+    ) {
+        return res.status(400).json({ error: "Scores must be non-negative integers" });
     }
 
     try {
-        const match = await prisma.match.findUnique({
-            where: { id },
-        });
 
-        const updatedMatch = await prisma.match.update({
-            where: { id },
-            data: {
-                scoreHome,
-                scoreAway,
+        const updatedMatch = await prisma.$transaction(async (tx) => {
+
+            const match = await tx.match.findUnique({
+                where: { id },
+            });
+
+            if (!match) {
+                return res.status(404).json({ error: "Match not found" });
             }
-        });
 
-        if (updatedMatch?.round === "GroupStage") {
-            const homeTeamStanding = await prisma.groupStanding.findUnique({
-                where: { teamId: updatedMatch.homeTeamId },
-            });
-
-            const awayTeamStanding = await prisma.groupStanding.findUnique({
-                where: { teamId: updatedMatch.awayTeamId },
-            });
-
-            if (match?.isPlayed) {
+            if (match?.isPlayed && match?.round === "GroupStage") {
+                if (match.scoreAway === null || match.scoreHome === null) {
+                    return res.status(500).json({ error: "Played Match has no valid scores" })
+                }
                 // Remove overwritten result from groupStanding
-                await prisma.groupStanding.update({
-                    where: { teamId: updatedMatch.homeTeamId },
-                    data: {
-                        points: scoreHome > scoreAway
-                            ? (homeTeamStanding?.points || 0) - 3
-                            : scoreHome === scoreAway
-                                ? (homeTeamStanding?.points || 0) - 1
-                                : (homeTeamStanding?.points || 0),
-                        goalsFor: (homeTeamStanding?.goalsFor || 0) - scoreHome,
-                        goalsAgainst: (homeTeamStanding?.goalsAgainst || 0) - scoreHome,
-                        won: scoreHome > scoreAway ? homeTeamStanding?.won || 0 - 1 : homeTeamStanding?.won,
-                        drawn: scoreHome === scoreAway ? homeTeamStanding?.drawn || 0 - 1 : homeTeamStanding?.drawn,
-                        lost: scoreHome < scoreAway ? homeTeamStanding?.lost || 0 - 1 : homeTeamStanding?.lost,
-                        played: homeTeamStanding?.played || 0 - 1
-                    },
+                await tx.groupStanding.update({
+                    where: { teamId: match.homeTeamId },
+                    data: toDecrementData(getStandingDelta(match.scoreHome, match.scoreAway))
                 });
-                await prisma.groupStanding.update({
-                    where: { teamId: updatedMatch.awayTeamId },
-                    data: {
-                        points: scoreAway > scoreHome
-                            ? (awayTeamStanding?.points || 0) - 3
-                            : scoreHome === scoreAway
-                                ? (awayTeamStanding?.points || 0) - 1
-                                : (awayTeamStanding?.points || 0),
-                        goalsFor: (awayTeamStanding?.goalsFor || 0) - scoreAway,
-                        goalsAgainst: (awayTeamStanding?.goalsAgainst || 0) - scoreAway,
-                        won: scoreHome < scoreAway ? awayTeamStanding?.won || 0 - 1 : awayTeamStanding?.won,
-                        drawn: scoreHome === scoreAway ? awayTeamStanding?.drawn || 0 - 1 : awayTeamStanding?.drawn,
-                        lost: scoreHome > scoreAway ? awayTeamStanding?.lost || 0 - 1 : awayTeamStanding?.lost,
-                        played: awayTeamStanding?.played || 0 - 1
-                    },
+                await tx.groupStanding.update({
+                    where: { teamId: match.awayTeamId },
+                    data: toDecrementData(getStandingDelta(match.scoreAway, match.scoreHome))
                 });
 
             }
-            // Update groupStanding by new result
-            await prisma.groupStanding.update({
-                where: { teamId: updatedMatch.homeTeamId },
+
+            const updatedMatch = await tx.match.update({
+                where: { id },
                 data: {
-                    points: scoreHome > scoreAway
-                        ? (homeTeamStanding?.points || 0) + 3
-                        : scoreHome === scoreAway
-                            ? (homeTeamStanding?.points || 0) + 1
-                            : (homeTeamStanding?.points || 0),
-                    goalsFor: scoreHome + (homeTeamStanding?.goalsFor || 0),
-                    goalsAgainst: scoreAway + (homeTeamStanding?.goalsAgainst || 0),
-                    won: scoreHome > scoreAway ? homeTeamStanding?.won || 0 + 1 : homeTeamStanding?.won,
-                    drawn: scoreHome === scoreAway ? homeTeamStanding?.drawn || 0 + 1 : homeTeamStanding?.drawn,
-                    lost: scoreHome < scoreAway ? homeTeamStanding?.lost || 0 + 1 : homeTeamStanding?.lost,
-                    played: homeTeamStanding?.played || 0 + 1
-                },
+                    scoreHome,
+                    scoreAway,
+                    isPlayed: true
+                }
             });
-            await prisma.groupStanding.update({
-                where: { teamId: updatedMatch.awayTeamId },
-                data: {
-                    points: scoreAway > scoreHome
-                        ? (awayTeamStanding?.points || 0) + 3
-                        : scoreHome === scoreAway
-                            ? (awayTeamStanding?.points || 0) + 1
-                            : (awayTeamStanding?.points || 0),
-                    goalsFor: scoreAway + (awayTeamStanding?.goalsFor || 0),
-                    goalsAgainst: scoreHome + (awayTeamStanding?.goalsAgainst || 0),
-                    won: scoreHome < scoreAway ? awayTeamStanding?.won || 0 + 1 : awayTeamStanding?.won,
-                    drawn: scoreHome === scoreAway ? awayTeamStanding?.drawn || 0 + 1 : awayTeamStanding?.drawn,
-                    lost: scoreHome > scoreAway ? awayTeamStanding?.lost || 0 + 1 : awayTeamStanding?.lost,
-                    played: awayTeamStanding?.played || 0 + 1
-                },
-            });
-        }
+            
+            if (updatedMatch.round === "GroupStage") {
+                // Update groupStanding by new result
+                await tx.groupStanding.update({
+                    where: { teamId: updatedMatch.homeTeamId },
+                    data: toIncrementData(getStandingDelta(scoreHome, scoreAway)),
+                });
+                await tx.groupStanding.update({
+                    where: { teamId: updatedMatch.awayTeamId },
+                    data: toIncrementData(getStandingDelta(scoreAway, scoreHome)),
+                });
+            }
+
+            return updatedMatch;
+        })
 
         res.json(updatedMatch);
         return;
@@ -120,4 +88,40 @@ export async function updateMatchById(req: any, res: any) {
         res.status(500).json({ error: 'Failed to update match or standings' });
         return;
     }
+}
+
+function getStandingDelta(scoreFor: number, scoreAgainst: number) {
+    return {
+        played: 1,
+        won: scoreFor > scoreAgainst ? 1 : 0,
+        drawn: scoreFor === scoreAgainst ? 1 : 0,
+        lost: scoreFor < scoreAgainst ? 1 : 0,
+        points: scoreFor > scoreAgainst ? 3 : scoreFor === scoreAgainst ? 1 : 0,
+        goalsFor: scoreFor,
+        goalsAgainst: scoreAgainst,
+    };
+}
+
+function toIncrementData(delta: ReturnType<typeof getStandingDelta>) {
+    return {
+        played: { increment: delta.played },
+        won: { increment: delta.won },
+        drawn: { increment: delta.drawn },
+        lost: { increment: delta.lost },
+        points: { increment: delta.points },
+        goalsFor: { increment: delta.goalsFor },
+        goalsAgainst: { increment: delta.goalsAgainst },
+    };
+}
+
+function toDecrementData(delta: ReturnType<typeof getStandingDelta>) {
+    return {
+        played: { decrement: delta.played },
+        won: { decrement: delta.won },
+        drawn: { decrement: delta.drawn },
+        lost: { decrement: delta.lost },
+        points: { decrement: delta.points },
+        goalsFor: { decrement: delta.goalsFor },
+        goalsAgainst: { decrement: delta.goalsAgainst },
+    };
 }
