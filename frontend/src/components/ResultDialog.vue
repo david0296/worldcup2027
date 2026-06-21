@@ -46,6 +46,8 @@ const props = withDefaults(defineProps<{
     size: 'normal',
 });
 
+const emit = defineEmits(["matchUpdated"]);
+
 const initialValues = computed(() => ({
     scoreA: props.scoreA !== undefined && props.scoreA !== ''
         ? Number(props.scoreA)
@@ -89,6 +91,8 @@ const onFormSubmit = ({ valid, values }: any) => {
     put(`/matches/${props.id}`, {
         "scoreHome": values.scoreA,
         "scoreAway": values.scoreB
+    }).then(() => {
+        emit("matchUpdated")
     }).catch(error => {
         console.error('Error fetching matches:', error);
     });
