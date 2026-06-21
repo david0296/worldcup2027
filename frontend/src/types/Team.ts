@@ -5,6 +5,7 @@ export interface Team {
   id: number;
   name: string;
   iso: string;
+  isoLong: string;
   group?: Group;
   matchesAsHomeTeam?: Match[];
   matchesAsAwayTeam?: Match[];
