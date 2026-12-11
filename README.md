@@ -1,4 +1,4 @@
-# worldcup2026
+# World Cup 2027
 
 This template should help get you started developing with Vue 3 in Vite.
 
